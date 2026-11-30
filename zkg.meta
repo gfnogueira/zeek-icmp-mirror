@@ -1,0 +1,4 @@
+[package]
+description = Raises a notice when an ICMP echo reply is not a copy of its request, which is how ICMP tunnels behave.
+tags = icmp, tunnel, detection, notice
+script_dir = scripts
