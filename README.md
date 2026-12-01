@@ -13,7 +13,7 @@ can, because it sees both events.
 | | |
 | --- | --- |
 | **What it does** | Stores each echo request payload, compares it with the reply, raises a `Reply_Differs` notice |
-| **Needs** | Zeek 6 or newer, `zkg` to install |
+| **Needs** | Zeek and `zkg`. Tested on Zeek 9.0.1, other versions not tested yet |
 | **Origin** | Closes a limit listed in [ping-of-doom](https://github.com/gfnogueira/ping-of-doom) |
 
 ## Install
