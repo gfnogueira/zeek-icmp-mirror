@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  zeek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull Zeek
+        run: docker pull zeek/zeek:latest
+      - name: Normal ping gives no notice, a tunnel does
+        run: ./tests/run.sh
+      - name: Package installs with zkg
+        run: |
+          docker run --rm -v "$PWD:/src:ro" zeek/zeek:latest bash -c '
+            git config --global --add safe.directory /src &&
+            git clone -q /src /tmp/pkg &&
+            zkg autoconfig --force >/dev/null &&
+            zkg install --force /tmp/pkg &&
+            zkg list installed'
