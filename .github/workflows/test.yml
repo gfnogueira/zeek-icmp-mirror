@@ -16,7 +16,7 @@ jobs:
       - name: Package installs with zkg
         run: |
           docker run --rm -v "$PWD:/src:ro" zeek/zeek:latest bash -c '
-            git config --global --add safe.directory /src &&
+            git config --global --add safe.directory "*" &&
             git clone -q /src /tmp/pkg &&
             zkg autoconfig --force >/dev/null &&
             zkg install --force /tmp/pkg &&
