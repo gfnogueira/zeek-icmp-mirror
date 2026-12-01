@@ -20,7 +20,8 @@ can, because it sees both events.
 | --- | --- |
 | Script in `scripts/main.zeek` | Written |
 | Run on the ping-of-doom capture (2502 packets) | Done: one `Reply_Differs` notice for the host pair (request 8 bytes, reply 140 bytes) |
-| Run on normal echo, including 1400 byte payloads | Done on a synthetic pcap (`tests/make_normal_pcap.py`): no notice. Real ping capture still to do |
+| Run on normal echo, including 1400 byte payloads | Done on a synthetic pcap (`tests/make_normal_pcap.py`): no notice |
+| Run on a real ping capture from a laptop (macOS) | Done: 25 pings to 1.1.1.1 and 8.8.8.8, payloads of 56, 1000 and 1400 bytes, no notice. The Python detector in ping-of-doom marks the large ones as `notice` on size |
 | Measure false positives | Not done |
 | Install with `zkg` and list in the package index | Not done |
 
